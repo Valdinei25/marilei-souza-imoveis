@@ -1184,7 +1184,7 @@
 
     <section id="sobre" class="autoridade-card">
       <div class="avatar-quadrado">
-        <img id="imgAvatarMarilei" src="" alt="Marilei Souza" />
+        <img id="imgAvatarMarilei" src="./foto-marilei.jpg" alt="Marilei Souza" />
       </div>
       <div class="aut-kicker">AUTORIDADE E PROXIMIDADE</div>
       <h2 id="autNome">Marilei Souza</h2>
@@ -1298,8 +1298,9 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const DB_KEY = "marilei_souza_imoveis_completo_v3";
-    const FALLBACK_FOTO = "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80";
+    const DB_KEY = "marilei_souza_imoveis_completo_v5";
+    const FALLBACK_FOTO = "./foto-marilei.jpg";
+    const FALLBACK_IMOVEL = "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80";
 
     const defaultState = {
       session: null,
@@ -1633,7 +1634,7 @@
         valor: document.getElementById("impValor").value.trim(),
         specs: document.getElementById("impSpecs").value.trim(),
         detalhes: document.getElementById("impDetalhes").value.trim(),
-        fotos: tempFotosImovel.length ? [...tempFotosImovel] : [FALLBACK_FOTO]
+        fotos: tempFotosImovel.length ? [...tempFotosImovel] : [FALLBACK_IMOVEL]
       };
 
       if (editId) {
@@ -1762,7 +1763,7 @@
       const item = state.imoveis.find(x => x.id === id);
       if (!item) return;
       document.getElementById("detCodigo").textContent = `CÓD. ${item.codigo}`;
-      document.getElementById("detFoto").src = item.fotos?.[0] || FALLBACK_FOTO;
+      document.getElementById("detFoto").src = item.fotos?.[0] || FALLBACK_IMOVEL;
       document.getElementById("detTitulo").textContent = item.titulo;
       document.getElementById("detPreco").textContent = item.valor;
       document.getElementById("detSpecs").textContent = `${item.categoria} • ${item.bairro} • ${item.specs}`;
@@ -1813,7 +1814,7 @@
       grid.innerHTML = filtrados.map(item => `
         <article class="imovel-card">
           <div class="imovel-img-wrap">
-            <img src="${item.fotos?.[0] || FALLBACK_FOTO}" alt="${item.titulo}" />
+            <img src="${item.fotos?.[0] || FALLBACK_IMOVEL}" alt="${item.titulo}" />
             <span class="badge-tipo">${item.finalidade}</span>
             <span class="badge-cod">${item.codigo}</span>
             <span class="badge-preco">${item.valor}</span>
@@ -1851,7 +1852,12 @@
       document.getElementById("autNome").textContent = s.nome.split(" ").slice(0, 2).join(" ") || "Marilei Souza";
       document.getElementById("autCreci").textContent = `CORRETORA DE IMÓVEIS • ${s.creci}`;
       document.getElementById("autBio").textContent = s.bio;
-      document.getElementById("imgAvatarMarilei").src = s.avatar || FALLBACK_FOTO;
+      const imgAvatar = document.getElementById("imgAvatarMarilei");
+      imgAvatar.onerror = () => {
+        imgAvatar.onerror = null;
+        imgAvatar.src = FALLBACK_IMOVEL;
+      };
+      imgAvatar.src = s.avatar || FALLBACK_FOTO;
 
       document.getElementById("autWhatsLink").textContent = fone;
       document.getElementById("autWhatsLink").href = linkPadrao;
