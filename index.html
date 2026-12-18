@@ -3,379 +3,1907 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marilei Souza Imóveis — CRECI 125725</title>
+  <title>Marilei Souza Imóveis — Corretora de Imóveis • CRECI 125725</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f7f3ed;
-      --surface: #ffffff;
-      --ink: #241d19;
-      --muted: #675b53;
-      --accent: #b85d3b;
-      --accent-dark: #8f4327;
-      --border: #e4dad0;
+      --cream: #F6F1EA;
+      --cream-card: #EFE7DC;
+      --white: #FFFFFF;
+      --dark: #1E1712;
+      --dark-soft: #2B211A;
+      --terracotta: #9E4721;
+      --terracotta-hover: #823818;
+      --text: #1F1915;
+      --muted: #6E6259;
+      --border: #E5DCD0;
+      --radius: 22px;
+      --shadow: 0 10px 28px rgba(30, 23, 18, 0.07);
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
     }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(247, 243, 237, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-    .nav {
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s ease;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 86vh;
+      background:
+        linear-gradient(180deg, rgba(22, 18, 15, 0.72) 0%, rgba(22, 18, 15, 0.56) 45%, rgba(22, 18, 15, 0.80) 100%),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      color: #fff;
+      padding: 20px 18px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .topbar {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
-      flex-wrap: wrap;
+      gap: 12px;
     }
-    .brand strong { display: block; font-size: 1.05rem; }
-    .brand span { font-size: 0.85rem; color: var(--muted); }
-    nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-    nav a, nav button {
-      font: inherit;
-      background: none;
-      border: 0;
-      color: var(--ink);
-      cursor: pointer;
-      text-decoration: none;
-      padding: 6px 10px;
-      border-radius: 8px;
-    }
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font: inherit;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn:hover { background: var(--accent-dark); }
-    .btn-outline {
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--border);
-    }
-    .hero { padding: 48px 0 28px; }
-    .hero h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 4vw, 2.7rem); }
-    .hero p { margin: 0 0 20px; color: var(--muted); max-width: 62ch; }
-    .filters {
+
+    .logo-wrap {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 18px 0 26px;
+      align-items: center;
+      gap: 12px;
     }
-    .filters input, .filters select {
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      font: inherit;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+
+    .monogram {
+      width: 48px;
+      height: 48px;
       border-radius: 14px;
+      background: var(--cream);
+      color: var(--terracotta);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .monogram svg {
+      width: 18px;
+      height: 10px;
+      margin-bottom: 1px;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .menu-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(30, 23, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-drawer {
+      display: none;
+      max-width: 1120px;
+      width: 100%;
+      margin: 12px auto 0;
+      background: rgba(24, 19, 15, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 14px 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-drawer.open { display: flex; }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .nav-links a {
+      color: #F6F1EA;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .btn-gestor-discreto {
+      background: rgba(255, 255, 255, 0.1);
+      color: #E7DDD1;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .hero-center {
+      max-width: 760px;
+      width: 100%;
+      margin: 34px auto 0;
+      text-align: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .hero-center h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.45rem, 5.5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.14;
+      margin-bottom: 24px;
+    }
+
+    .search-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .search-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: #fff;
+      border-radius: 999px;
       overflow: hidden;
+    }
+
+    .search-pill {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    .search-row-2 .search-pill { border-radius: 0; }
+    .search-row-2 .search-pill:first-child { border-right: 1px solid var(--border); }
+
+    .btn-terracotta {
+      background: var(--terracotta);
+      color: #fff;
+      padding: 15px 22px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .btn-terracotta:hover { background: var(--terracotta-hover); }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 18px 60px;
+    }
+
+    .section-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(2.25rem, 4.5vw, 2.75rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.13;
+      margin-bottom: 18px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .pill-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: var(--white);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .pill-btn.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .pill-clear {
+      background: transparent;
+      color: var(--terracotta);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 10px;
+    }
+
+    .imoveis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 22px;
+      margin-bottom: 42px;
+    }
+
+    .imovel-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
     }
-    .card img { width: 100%; height: 190px; object-fit: cover; background: #e9e2d8; }
-    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .price { font-weight: 700; color: var(--accent-dark); font-size: 1.1rem; }
-    section.box {
-      margin: 36px 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
+
+    .imovel-img-wrap {
+      position: relative;
+      height: 225px;
+      background: #ded6cb;
     }
-    footer {
+
+    .imovel-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-tipo {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--dark);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .badge-cod {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .badge-preco {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .imovel-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .imovel-meta-top {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .imovel-titulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--dark);
+      margin-bottom: 14px;
+    }
+
+    .imovel-specs {
       border-top: 1px solid var(--border);
-      padding: 24px 0 40px;
+      padding-top: 12px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-weight: 500;
     }
-    dialog {
+
+    .imovel-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-detalhes {
+      background: var(--cream-card);
+      color: var(--dark);
+      padding: 12px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .btn-interesse {
+      background: var(--terracotta);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .gestor-card-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-mini-edit {
+      flex: 1;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .btn-mini-del {
+      flex: 1;
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .sindicatura-box {
+      background: var(--cream-card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      max-width: 560px;
-      width: calc(100% - 24px);
-      background: var(--surface);
-      color: var(--ink);
+      border-radius: 26px;
+      padding: 26px 20px;
+      margin-bottom: 32px;
     }
-    dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
-    .g-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+
+    .pill-tag {
+      display: inline-block;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 14px;
+    }
+
+    .sindicatura-lead {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .sindicatura-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .sind-item {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+    }
+
+    .sind-item h4 {
+      font-size: 0.92rem;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .sind-item p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .proposta-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 22px 20px;
+      border: 1px solid var(--border);
+    }
+
+    .proposta-card h3 { font-size: 1.75rem; margin: 4px 0 8px; }
+    .proposta-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+
+    .btn-dark {
+      background: var(--dark);
+      color: #fff;
+      padding: 15px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .proprietarios-box {
+      background: var(--white);
+      border-radius: 26px;
+      padding: 26px 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+
+    .proprietarios-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+
+    .prop-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 540px;
+    }
+
+    .prop-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .autoridade-card {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 26px;
+      padding: 28px 22px;
+      margin-bottom: 32px;
+    }
+
+    .avatar-quadrado {
+      width: 148px;
+      height: 196px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      margin-bottom: 22px;
+      background: var(--dark-soft);
+      position: relative;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    }
+
+    .avatar-quadrado img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+    }
+
+    .aut-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #D98A64;
+      margin-bottom: 6px;
+    }
+
+    .autoridade-card h2 { font-size: 2.35rem; font-weight: 700; margin-bottom: 4px; }
+
+    .aut-creci {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #E5DCD0;
+      margin-bottom: 16px;
+    }
+
+    .aut-bio {
+      font-size: 0.94rem;
+      color: #E2D9CE;
+      line-height: 1.65;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 18px;
+    }
+
+    .aut-whats-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #B8ACA0;
+      margin-bottom: 4px;
+    }
+
+    .aut-whats-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .aut-insta {
+      display: block;
+      color: #E08D67;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #E5DCD0;
+      padding: 28px 20px 36px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .footer-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #C7B9AA;
+      margin-bottom: 10px;
+    }
+
+    .footer-info { font-size: 0.84rem; color: #D6CBC0; }
+
+    .btn-rodape-gestor {
+      background: rgba(255, 255, 255, 0.08);
+      color: #C7B9AA;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+    }
+
+    .gestao-panel {
+      display: none;
+      background: #fff;
+      border: 2px solid var(--terracotta);
+      border-radius: 22px;
+      padding: 22px 18px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .gestao-panel.active { display: block; }
+
+    .gestao-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .g-tab {
+      background: var(--cream);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .g-tab.active { background: var(--terracotta); color: #fff; }
     .g-pane { display: none; }
     .g-pane.active { display: block; }
-    .field { display: grid; gap: 6px; margin-bottom: 12px; }
-    .field input, .field textarea, .field select {
+
+    .g-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .g-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--dark);
+    }
+
+    .g-field input, .g-field select, .g-field textarea {
+      width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font: inherit;
-      width: 100%;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #fff;
     }
-    .wa-float {
+
+    .preview-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preview-thumb {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-bg {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 30;
+      inset: 0;
+      background: rgba(20, 16, 13, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--dark);
+      color: #fff;
+      padding: 11px 18px;
       border-radius: 999px;
-      padding: 12px 18px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 80;
+    }
+
+    .toast.show { opacity: 1; }
+
+    .aut-whats-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .aut-whats-row .aut-whats-num { margin-bottom: 0; }
+    .btn-whats-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #25D366;
+      color: #102418;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.25);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+    .btn-whats-inline:hover {
+      background: #20bd5a;
+      transform: translateY(-1px);
+    }
+    .whats-float-btn {
+      position: fixed;
+      bottom: 76px;
+      right: 18px;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #25D366;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(16, 36, 24, 0.35);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+    .whats-float-btn:hover {
+      background: #20bd5a;
+      transform: translateY(-2px);
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <div class="brand">
-        <strong id="topBrand">Marilei Souza Imóveis</strong>
-        <span id="topCreci">CRECI 125725</span>
-      </div>
-      <nav>
-        <a href="#imoveis">Imóveis</a>
-        <a href="#sobre">Sobre</a>
-        <a id="autInstaLink" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <button id="btnAbrirPainel" class="btn btn-outline" type="button">Painel</button>
-      </nav>
-    </div>
-  </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <h1 id="heroTitle">Imóveis selecionados com atendimento direto</h1>
-      <p id="heroSubtitle">Consultoria imobiliária transparente para compra, venda e locação.</p>
-      <div class="filters">
-        <input id="filtroBusca" type="search" placeholder="Buscar por bairro, título ou cidade..." />
-        <select id="filtroTipo">
-          <option value="">Todos os tipos</option>
-          <option value="Casa">Casa</option>
-          <option value="Apartamento">Apartamento</option>
-          <option value="Terreno">Terreno</option>
+  <section class="hero">
+    <div>
+      <div class="topbar">
+        <div class="logo-wrap">
+          <div class="monogram">
+            <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 10L12 2L22 10" />
+            </svg>
+            <span>MS</span>
+          </div>
+          <div>
+            <div class="brand-title" id="hdrNome">MARILEI SOUZA IMÓVEIS</div>
+            <div class="brand-sub" id="hdrCreci">CORRETORA DE IMÓVEIS • CRECI F135725</div>
+          </div>
+        </div>
+        <button type="button" class="menu-btn" id="btnMenu" aria-label="Menu">☰</button>
+      </div>
+
+      <div class="nav-drawer" id="navDrawer">
+        <div class="nav-links">
+          <a href="#imoveis" onclick="fecharMenu()">Imóveis</a>
+          <a href="#sindicatura" onclick="fecharMenu()">Sindicatura</a>
+          <a href="#proprietarios" onclick="fecharMenu()">Anunciar Imóvel</a>
+          <a href="#sobre" onclick="fecharMenu()">Sobre Marilei</a>
+        </div>
+        <button type="button" class="btn-gestor-discreto" id="btnAbrirLogin">🔒 Gestão / ADM</button>
+      </div>
+    </div>
+
+    <div class="hero-center">
+      <div class="hero-kicker" id="heroKicker">
+        A GENTE CONECTA VOCÊ AO IMÓVEL IDEAL COM CLAREZA, AGILIDADE E SEGURANÇA EM CADA ETAPA!
+      </div>
+      <h1 id="heroTitulo">O lugar certo muda tudo!</h1>
+
+      <div class="search-stack">
+        <select id="buscaFinalidade" class="search-pill">
+          <option value="TODOS">Venda e Locação</option>
+          <option value="VENDA">Venda</option>
+          <option value="LOCAÇÃO">Locação</option>
         </select>
+
+        <div class="search-row-2">
+          <select id="buscaCategoria" class="search-pill">
+            <option value="">Categoria</option>
+            <option value="CASA">Casa</option>
+            <option value="SOBRADO">Sobrado</option>
+            <option value="APARTAMENTO">Apartamento</option>
+            <option value="LOTE EM CONDOMÍNIO">Terreno / Lote</option>
+            <option value="SALA COMERCIAL">Comercial</option>
+          </select>
+          <select id="buscaBairro" class="search-pill">
+            <option value="">Bairro / Local</option>
+            <option value="VILA XAVIER">Vila Xavier</option>
+            <option value="CENTRO">Centro</option>
+            <option value="JARDIM AMÉRICA">Jardim América</option>
+            <option value="FONTE LUMINOSA">Fonte Luminosa</option>
+            <option value="CARMO">Carmo</option>
+          </select>
+        </div>
+
+        <input type="text" id="buscaTexto" class="search-pill" placeholder="Buscar por endereço, local ou código" />
+        <button type="button" class="btn-terracotta" onclick="aplicarBuscaHero()">Buscar</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="gestaoPanel" class="gestao-panel">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <div>
+          <span class="section-kicker">ÁREA RESTRITA</span>
+          <h2 style="font-size:1.65rem; margin:0;">Gestão do Site & ADM (<span id="lblUserLogado"></span>)</h2>
+        </div>
+        <button type="button" class="pill-btn" id="btnSairGestao">Sair da Gestão</button>
+      </div>
+
+      <div class="gestao-tabs">
+        <button type="button" class="g-tab active" data-pane="pane-imoveis">Imóveis (Add / Editar)</button>
+        <button type="button" class="g-tab" data-pane="pane-perfil">Foto de Perfil & Textos</button>
+        <button type="button" class="g-tab" data-pane="pane-agenda">Agendamentos</button>
+        <button type="button" class="g-tab" data-pane="pane-adm">ADM / EKP / CNF</button>
+        <button type="button" class="g-tab" data-pane="pane-pix">Pix & Usuários</button>
+      </div>
+
+      <div id="pane-imoveis" class="g-pane active">
+        <h3 id="tituloFormImovel" style="font-size:1.35rem; margin-bottom:10px;">Cadastrar Novo Imóvel</h3>
+        <form id="formImovel" class="g-grid">
+          <input type="hidden" id="editImovelId" />
+          <div class="g-field">
+            <label>Código (Ex.: MS107)</label>
+            <input type="text" id="impCodigo" placeholder="MS107" required />
+          </div>
+          <div class="g-field">
+            <label>Finalidade</label>
+            <select id="impFinalidade">
+              <option value="VENDA">VENDA</option>
+              <option value="LOCAÇÃO">LOCAÇÃO</option>
+            </select>
+          </div>
+          <div class="g-field">
+            <label>Categoria (Ex.: CASA, APARTAMENTO)</label>
+            <input type="text" id="impCategoria" placeholder="CASA" required />
+          </div>
+          <div class="g-field">
+            <label>Bairro / Local</label>
+            <input type="text" id="impBairro" placeholder="VILA XAVIER" required />
+          </div>
+          <div class="g-field" style="grid-column: 1 / -1;">
+            <label>Título do Imóvel</label>
+            <input type="text" id="impTitulo" placeholder="Ex.: Casa Moderna com Área Gourmet" required />
+          </div>
+          <div class="g-field">
+            <label>Valor</label>
+            <input type="text" id="impValor" placeholder="Ex.: R$ 480.000 ou R$ 1.850 / mês" required />
+          </div>
+          <div class="g-field">
+            <label>Resumo (Quartos • Metragem • Vagas)</label>
+            <input type="text" id="impSpecs" placeholder="3 Dorms (1 Suíte) • 165 m² • 2 Vagas" required />
+          </div>
+          <div class="g-field" style="grid-column: 1 / -1;">
+            <label>Fotos do Imóvel (galeria do celular/computador)</label>
+            <input type="file" id="impFotos" accept="image/*" multiple />
+            <div id="impPreview" class="preview-strip"></div>
+          </div>
+          <div class="g-field" style="grid-column: 1 / -1;">
+            <label>Descrição Completa (aparece em "Ver Detalhes")</label>
+            <textarea id="impDetalhes" rows="3" placeholder="Detalhes completos do imóvel, acabamento, localização, IPTU..."></textarea>
+          </div>
+          <div style="grid-column: 1 / -1; display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn-terracotta" style="width:auto; padding:12px 24px;" id="btnSalvarImovel">Publicar no Site</button>
+            <button type="button" class="pill-btn" id="btnCancelarEdit" style="display:none;" onclick="resetFormImovel()">Cancelar Edição</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="pane-perfil" class="g-pane">
+        <h3 style="font-size:1.35rem; margin-bottom:10px;">Foto de Apresentação & Dados do Site</h3>
+        <form id="formSite" class="g-grid">
+          <div class="g-field">
+            <label>Escolher / Trocar Foto de Perfil</label>
+            <input type="file" id="upAvatar" accept="image/*" />
+          </div>
+          <div class="g-field">
+            <label>Nome / Marca</label>
+            <input type="text" id="cfgNome" required />
+          </div>
+          <div class="g-field">
+            <label>CRECI</label>
+            <input type="text" id="cfgCreci" required />
+          </div>
+          <div class="g-field">
+            <label>WhatsApp (somente números com DDD)</label>
+            <input type="text" id="cfgWhats" placeholder="5516994254125" required />
+          </div>
+          <div class="g-field">
+            <label>Instagram (@...)</label>
+            <input type="text" id="cfgInsta" placeholder="@marilei_corretorasindica" />
+          </div>
+          <div class="g-field">
+            <label>Título Principal da Capa</label>
+            <input type="text" id="cfgHeroTitulo" required />
+          </div>
+          <div class="g-field" style="grid-column: 1 / -1;">
+            <label>Texto de Apresentação (Autoridade e Proximidade)</label>
+            <textarea id="cfgBio" rows="3"></textarea>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button type="submit" class="btn-terracotta" style="width:auto; padding:12px 24px;">Salvar Alterações</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="pane-agenda" class="g-pane">
+        <h3 style="font-size:1.35rem; margin-bottom:10px;">Agendamento de Visitas</h3>
+        <form id="formAgenda" class="g-grid">
+          <div class="g-field">
+            <label>Cliente</label>
+            <input type="text" id="agNome" required />
+          </div>
+          <div class="g-field">
+            <label>Data e Hora</label>
+            <input type="datetime-local" id="agData" required />
+          </div>
+          <div class="g-field" style="grid-column: 1 / -1;">
+            <label>Imóvel / Observação</label>
+            <input type="text" id="agObs" placeholder="Ex.: Visita Cód. MS101" required />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button type="submit" class="btn-terracotta" style="width:auto; padding:12px 24px;">Salvar Agendamento</button>
+          </div>
+        </form>
+        <table>
+          <thead><tr><th>Cliente</th><th>Data/Hora</th><th>Imóvel</th><th>Ação</th></tr></thead>
+          <tbody id="tbAgenda"></tbody>
+        </table>
+      </div>
+
+      <div id="pane-adm" class="g-pane">
+        <h3 style="font-size:1.35rem; margin-bottom:10px;">Registros ADM / EKP / CNF</h3>
+        <form id="formModulo" class="g-grid">
+          <div class="g-field">
+            <label>Módulo</label>
+            <select id="modTipo">
+              <option value="ADM">ADM</option>
+              <option value="EKP">EKP</option>
+              <option value="CNF">CNF</option>
+            </select>
+          </div>
+          <div class="g-field">
+            <label>Título / Referência</label>
+            <input type="text" id="modTitulo" required />
+          </div>
+          <div class="g-field" style="grid-column: 1 / -1;">
+            <label>Detalhes</label>
+            <input type="text" id="modDetalhe" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button type="submit" class="btn-terracotta" style="width:auto; padding:12px 24px;">Adicionar</button>
+          </div>
+        </form>
+        <table>
+          <thead><tr><th>Módulo</th><th>Título</th><th>Detalhes</th><th>Ação</th></tr></thead>
+          <tbody id="tbModulos"></tbody>
+        </table>
+      </div>
+
+      <div id="pane-pix" class="g-pane">
+        <div class="g-grid">
+          <div>
+            <h3 style="font-size:1.25rem; margin-bottom:8px;">Configuração Pix</h3>
+            <form id="formPix" class="g-grid">
+              <div class="g-field">
+                <label>Chave Pix</label>
+                <input type="text" id="pixKey" placeholder="CPF, CNPJ, E-mail ou Celular" />
+              </div>
+              <div class="g-field">
+                <label>Recebedor</label>
+                <input type="text" id="pixOwner" placeholder="Marilei Souza" />
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <button type="submit" class="btn-terracotta" style="width:auto; padding:11px 22px;">Salvar Pix</button>
+              </div>
+            </form>
+          </div>
+          <div>
+            <h3 style="font-size:1.25rem; margin-bottom:8px;">Criar Novo Acesso / Alterar Senha</h3>
+            <form id="formNovoUser" class="g-grid">
+              <div class="g-field">
+                <label>Usuário (novo ou existente)</label>
+                <input type="text" id="newUserLogin" placeholder="Nome de usuário" required />
+              </div>
+              <div class="g-field">
+                <label>Nova Senha</label>
+                <input type="password" id="newUserPass" placeholder="Senha de acesso" required />
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <button type="submit" class="pill-btn">Salvar Usuário / Senha</button>
+              </div>
+            </form>
+            <div id="listaUsuariosWrap" style="margin-top:12px;"></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="imoveis">
-      <div id="listaImoveis" class="grid"></div>
+      <div class="section-kicker">CORRETAGEM EM ARARAQUARA - SP</div>
+      <h2 class="section-title">Imóveis em Destaque</h2>
+
+      <div class="filter-pills">
+        <button type="button" class="pill-btn active" data-fin="TODOS" onclick="setFiltroPill('TODOS', this)">Todos</button>
+        <button type="button" class="pill-btn" data-fin="VENDA" onclick="setFiltroPill('VENDA', this)">Comprar</button>
+        <button type="button" class="pill-btn" data-fin="LOCAÇÃO" onclick="setFiltroPill('LOCAÇÃO', this)">Alugar</button>
+        <button type="button" class="pill-clear" onclick="limparBusca()">Limpar busca</button>
+      </div>
+
+      <div id="gridImoveis" class="imoveis-grid"></div>
     </section>
 
-    <section id="sobre" class="box">
-      <h2>Sobre</h2>
-      <p id="sobreTexto">Atendimento especializado sob o registro <strong>CRECI 125725</strong>.</p>
+    <section id="sindicatura" class="sindicatura-box">
+      <div class="pill-tag">ÁREA COMPLEMENTAR • GESTÃO CONDOMINIAL</div>
+      <h2 class="section-title">Sindicatura Profissional com Transparência e Organização</h2>
+      <p class="sindicatura-lead">
+        Além da corretagem imobiliária, atuo como <strong>Síndica Profissional</strong> em condomínios residenciais e comerciais de Araraquara, trazendo previsibilidade financeira, mediação equilibrada e acompanhamento próximo do dia a dia condominial.
+      </p>
+
+      <div class="sindicatura-items">
+        <div class="sind-item">
+          <h4>Gestão Financeira</h4>
+          <p>Acompanhamento de orçamento, contas e prestação de contas clara.</p>
+        </div>
+        <div class="sind-item">
+          <h4>Manutenção e Rotina</h4>
+          <p>Vistorias preventivas, fornecedores e conservação das áreas comuns.</p>
+        </div>
+        <div class="sind-item">
+          <h4>Assembleias e Convívio</h4>
+          <p>Comunicação objetiva, cumprimento do regimento e apoio ao conselho.</p>
+        </div>
+      </div>
+
+      <div class="proposta-card">
+        <div class="section-kicker">CONDOMÍNIOS EM ARARAQUARA</div>
+        <h3>Proposta de Sindicatura</h3>
+        <p>Solicite uma conversa para apresentar o perfil do condomínio e alinhar uma proposta sob medida.</p>
+        <button type="button" class="btn-dark" onclick="abrirWhatsSindicatura()">Consultar Sindicatura no WhatsApp</button>
+      </div>
+    </section>
+
+    <section id="proprietarios" class="proprietarios-box">
+      <div class="section-kicker">PARA PROPRIETÁRIOS</div>
+      <h2 class="section-title">Quer vender ou alugar seu imóvel com segurança?</h2>
+      <p>
+        Assessoria imobiliária completa em Araraquara: avaliação de mercado, apresentação caprichada, atendimento aos interessados e acompanhamento até o fechamento.
+      </p>
+
+      <form class="prop-form" onsubmit="enviarProprietarioWhats(event)">
+        <input type="text" id="propNome" class="prop-input" placeholder="Seu nome completo" required />
+        <select id="propObjetivo" class="prop-input">
+          <option value="Quero Vender">Quero Vender</option>
+          <option value="Quero Alugar">Quero Alugar</option>
+          <option value="Avaliação de Imóvel">Avaliação de Imóvel</option>
+        </select>
+        <input type="text" id="propInfo" class="prop-input" placeholder="Tipo de imóvel e bairro (Ex: Casa 3 dorms na Vila Xavier)" required />
+        <button type="submit" class="btn-terracotta">Cadastrar Imóvel via WhatsApp</button>
+      </form>
+    </section>
+
+    <section id="sobre" class="autoridade-card">
+      <div class="avatar-quadrado">
+        <img id="imgAvatarMarilei" src="" alt="Marilei Souza" />
+      </div>
+      <div class="aut-kicker">AUTORIDADE E PROXIMIDADE</div>
+      <h2 id="autNome">Marilei Souza</h2>
+      <div class="aut-creci" id="autCreci">CORRETORA DE IMÓVEIS • CRECI F135725</div>
+      <p class="aut-bio" id="autBio">
+        Atuação dedicada em <strong>Araraquara - SP e região</strong> unindo a força da corretagem imobiliária à visão prática e transparente da sindicatura profissional — ajudando famílias, proprietários e condomínios a tomarem boas decisões com confiança.
+      </p>
+      <div class="aut-whats-label">WHATSAPP DIRETO</div>
+      <div class="aut-whats-row">
+        <a id="autWhatsLink" href="#" target="_blank" rel="noopener noreferrer" class="aut-whats-num">(16) 99425-4125</a>
+        <a id="autWhatsBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-whats-inline" aria-label="Chamar no WhatsApp">
+          <span>WhatsApp</span>
+          <span>→</span>
+        </a>
+      </div>
+      <a id="autInstaLink" href="https://instagram.com/marilei_corretorasindica" target="_blank" rel="noopener noreferrer" class="aut-insta">@marilei_corretorasindica →</a>
     </section>
   </main>
 
+  <a id="whatsFloat" href="#" target="_blank" rel="noopener noreferrer" class="whats-float-btn" aria-label="WhatsApp">WhatsApp</a>
+
   <footer>
-    <div class="wrap" id="rodapeTexto">Marilei Souza Imóveis — CRECI 125725</div>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand" id="ftrNome">MARILEI SOUZA IMÓVEIS</div>
+        <div class="footer-sub" id="ftrSub">CORRETORA DE IMÓVEIS & SINDICATURA • CRECI F135725</div>
+        <div class="footer-info" id="ftrInfo">Araraquara - SP e Região • WhatsApp: (16) 99425-4125 • Instagram: @marilei_corretorasindica</div>
+      </div>
+      <button type="button" class="btn-rodape-gestor" id="btnRodapeGestor">🔒 Área Restrita</button>
+    </div>
   </footer>
 
-  <a id="waFloat" class="btn wa-float" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-
-  <dialog id="dlgDetalhes">
-    <h3 id="detTitulo"></h3>
-    <p id="detPreco" class="price"></p>
-    <p id="detDesc"></p>
-    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
-      <a id="detWhats" class="btn" href="#" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
-      <button class="btn btn-outline" type="button" onclick="document.getElementById('dlgDetalhes').close()">Fechar</button>
+  <div id="modalDetalhes" class="modal-bg">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span class="section-kicker" id="detCodigo" style="margin:0;">CÓD. MS101</span>
+        <button type="button" class="pill-btn" style="padding:6px 12px;" onclick="fecharModal('modalDetalhes')">✕</button>
+      </div>
+      <img id="detFoto" src="" alt="" style="width:100%; height:210px; object-fit:cover; border-radius:14px; margin-bottom:14px;" />
+      <h3 id="detTitulo" style="font-size:1.7rem; margin-bottom:6px;"></h3>
+      <div id="detPreco" style="font-size:1.15rem; font-weight:800; color:var(--terracotta); margin-bottom:8px;"></div>
+      <div id="detSpecs" style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;"></div>
+      <p id="detDesc" style="font-size:0.92rem; color:var(--text); white-space:pre-line; margin-bottom:18px;"></p>
+      <button type="button" class="btn-terracotta" id="detWhatsBtn">Tenho Interesse no WhatsApp</button>
     </div>
-  </dialog>
+  </div>
 
-  <dialog id="dlgPainel">
-    <div class="g-tabs">
-      <button class="btn btn-outline" type="button" data-tab="paneImoveis">Imóveis</button>
-      <button class="btn btn-outline" type="button" data-tab="paneRecuperar">Recuperar senha</button>
-      <button class="btn btn-outline" type="button" onclick="document.getElementById('dlgPainel').close()">Fechar</button>
-    </div>
+  <div id="modalLogin" class="modal-bg">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="tituloModalLogin" style="font-size:1.55rem; margin:0;">Acesso Restrito — Gestão</h3>
+        <button type="button" class="pill-btn" style="padding:6px 12px;" onclick="fecharModal('modalLogin')">✕</button>
+      </div>
 
-    <div id="paneImoveis" class="g-pane active">
-      <form id="formNovoImovel">
-        <div class="field"><input name="titulo" placeholder="Título do imóvel" required /></div>
-        <div class="field">
-          <select name="tipo">
-            <option value="Casa">Casa</option>
-            <option value="Apartamento">Apartamento</option>
-            <option value="Terreno">Terreno</option>
-          </select>
-        </div>
-        <div class="field"><input name="preco" placeholder="Valor (ex: R$ 450.000)" required /></div>
-        <div class="field"><textarea name="descricao" rows="3" placeholder="Descrição curta"></textarea></div>
-        <button class="btn" type="submit">Adicionar à vitrine local</button>
-      </form>
-    </div>
+      <div id="boxLoginPrincipal">
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">
+          Área exclusiva para a administração gerenciar imóveis, perfil e agendamentos.
+        </p>
+        <form id="formLogin" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="g-field">
+            <label>Usuário</label>
+            <input type="text" id="loginUser" placeholder="Digite seu usuário" autocomplete="username" required />
+          </div>
+          <div class="g-field">
+            <label>Senha</label>
+            <input type="password" id="loginPass" placeholder="Digite sua senha" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn-terracotta">Entrar no Painel</button>
+          <div id="loginErro" style="color:#b91c1c; font-size:0.84rem; display:none;">Usuário ou senha incorretos.</div>
+          <div style="text-align:center; margin-top:4px;">
+            <button type="button" onclick="mostrarRecuperarSenha(true)" style="background:none; border:none; color:var(--terracotta); font-size:0.84rem; text-decoration:underline; cursor:pointer;">
+              Esqueci minha senha
+            </button>
+          </div>
+        </form>
+      </div>
 
-    <div id="paneRecuperar" class="g-pane">
-      <form id="formRecuperarSenha">
-        <div class="field">
-          <input id="recEmail" type="email" placeholder="E-mail cadastrado" required />
-        </div>
-        <p id="recValidacao" style="font-size:0.9rem;color:#675b53;"></p>
-        <button class="btn" type="submit">Enviar instrução</button>
-      </form>
+      <div id="boxRecuperarSenha" style="display:none;">
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">
+          Informe seu usuário cadastrado e valide com o código CRECI ou telefone WhatsApp cadastrado no site para definir uma nova senha.
+        </p>
+        <form id="formRecuperarSenha" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="g-field">
+            <label>Usuário Cadastrado</label>
+            <input type="text" id="recUser" placeholder="Seu nome de usuário" required />
+          </div>
+          <div class="g-field">
+            <label>Confirmação de Segurança (CRECI ou WhatsApp do site)</label>
+            <input type="text" id="recValidacao" placeholder="Ex.: CRECI ou número com DDD" required />
+          </div>
+          <div class="g-field">
+            <label>Nova Senha</label>
+            <input type="password" id="recNovaSenha" placeholder="Digite a nova senha" minlength="4" required />
+          </div>
+          <div class="g-field">
+            <label>Confirmar Nova Senha</label>
+            <input type="password" id="recConfirmaSenha" placeholder="Repita a nova senha" minlength="4" required />
+          </div>
+          <button type="submit" class="btn-terracotta">Redefinir Senha</button>
+          <div id="recErro" style="color:#b91c1c; font-size:0.84rem; display:none;"></div>
+          <div style="text-align:center; margin-top:4px;">
+            <button type="button" onclick="mostrarRecuperarSenha(false)" style="background:none; border:none; color:var(--muted); font-size:0.84rem; text-decoration:underline; cursor:pointer;">
+              ← Voltar para o login
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
-  </dialog>
+  </div>
+
+  <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "marilei_souza_imoveis_v1";
+    const DB_KEY = "marilei_souza_imoveis_completo_v3";
+    const FALLBACK_FOTO = "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80";
+
     const defaultState = {
+      session: null,
+      users: [
+        { user: "marilei", pass: "1234", role: "Gestora" },
+        { user: "adm", pass: "1234", role: "ADM" }
+      ],
       site: {
-        nome: "Marilei Souza Imóveis",
-        creci: "CRECI 125725",
-        whatsapp: "https://wa.me/5500000000000",
-        instagram: "https://instagram.com"
+        nome: "MARILEI SOUZA IMÓVEIS",
+        creci: "CRECI F135725",
+        whatsapp: "5516994254125",
+        whatsappFormatado: "(16) 99425-4125",
+        instagram: "@marilei_corretorasindica",
+        heroTitulo: "O lugar certo muda tudo!",
+        bio: "Atuação dedicada em Araraquara - SP e região unindo a força da corretagem imobiliária à visão prática e transparente da sindicatura profissional — ajudando famílias, proprietários e condomínios a tomarem boas decisões com confiança.",
+        avatar: FALLBACK_FOTO
       },
+      pix: { key: "", owner: "" },
       imoveis: [
         {
-          id: 1,
-          titulo: "Casa térrea em condomínio",
-          tipo: "Casa",
-          preco: "R$ 520.000",
-          descricao: "3 dormitórios, área gourmet e garagem coberta.",
-          imagem: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=70"
+          id: 101,
+          codigo: "MS101",
+          finalidade: "VENDA",
+          categoria: "CASA",
+          bairro: "VILA XAVIER",
+          titulo: "Casa Moderna com Área Gourmet",
+          valor: "R$ 480.000",
+          specs: "3 Dorms (1 Suíte) • 165 m² • 2 Vagas",
+          detalhes: "Excelente casa moderna na Vila Xavier com 3 dormitórios (1 suíte), sala com pé-direito alto, cozinha planejada, área gourmet com churrasqueira e 2 vagas de garagem.",
+          fotos: ["https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80"]
         },
         {
-          id: 2,
-          titulo: "Apartamento bem localizado",
-          tipo: "Apartamento",
-          preco: "R$ 340.000",
-          descricao: "2 dormitórios, varanda e portaria.",
-          imagem: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=70"
+          id: 102,
+          codigo: "MS102",
+          finalidade: "LOCAÇÃO",
+          categoria: "APARTAMENTO",
+          bairro: "CENTRO",
+          titulo: "Apartamento Aconchegante no Centro",
+          valor: "R$ 1.850 / mês",
+          specs: "2 Dormitórios • 68 m² • 1 Vaga Coberta",
+          detalhes: "Apartamento bem localizado no Centro de Araraquara, próximo a comércios e serviços. 2 dormitórios, sala iluminada, cozinha funcional e 1 vaga coberta.",
+          fotos: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80"]
+        },
+        {
+          id: 103,
+          codigo: "MS103",
+          finalidade: "VENDA",
+          categoria: "SOBRADO",
+          bairro: "JARDIM AMÉRICA",
+          titulo: "Sobrado Amplo no Jardim América",
+          valor: "R$ 620.000",
+          specs: "3 Dorms (1 Suíte) • 220 m² • 3 Vagas",
+          detalhes: "Sobrado espaçoso no Jardim América, ideal para famílias que buscam conforto, quintal privativo, 3 dormitórios sendo 1 suíte e 3 vagas.",
+          fotos: ["https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"]
+        },
+        {
+          id: 104,
+          codigo: "MS104",
+          finalidade: "VENDA",
+          categoria: "APARTAMENTO",
+          bairro: "FONTE LUMINOSA",
+          titulo: "Apartamento Alto Padrão Fonte Luminosa",
+          valor: "R$ 740.000",
+          specs: "3 Suítes • 118 m² • 2 Vagas",
+          detalhes: "Apartamento alto padrão na Fonte Luminosa com 3 suítes, varanda gourmet, acabamento diferenciado e 2 vagas de garagem.",
+          fotos: ["https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"]
+        },
+        {
+          id: 105,
+          codigo: "MS105",
+          finalidade: "LOCAÇÃO",
+          categoria: "SALA COMERCIAL",
+          bairro: "CARMO",
+          titulo: "Sala Comercial Pronta para Atendimento",
+          valor: "R$ 1.400 / mês",
+          specs: "Recepção + 2 Salas • 52 m² • Estacionamento",
+          detalhes: "Sala comercial no Carmo pronta para consultório ou escritório, com recepção, 2 salas de atendimento, copa, banheiro e estacionamento.",
+          fotos: ["https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"]
+        },
+        {
+          id: 106,
+          codigo: "MS106",
+          finalidade: "VENDA",
+          categoria: "LOTE EM CONDOMÍNIO",
+          bairro: "VILA XAVIER",
+          titulo: "Terreno Plano em Condomínio Fechado",
+          valor: "R$ 235.000",
+          specs: "Lote Residencial • 300 m² • Portaria 24h",
+          detalhes: "Terreno plano de 300 m² pronto para construir em condomínio fechado na Vila Xavier com portaria 24h e área de lazer.",
+          fotos: ["https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80"]
         }
-      ]
+      ],
+      agendamentos: [],
+      modulos: []
     };
+
+    let state = loadState();
+    let filtroFinalidadeAtual = "TODOS";
+    let filtroCategoriaAtual = "";
+    let filtroBairroAtual = "";
+    let filtroTextoAtual = "";
+    let tempFotosImovel = [];
+    let pendingAvatar = null;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(DB_KEY);
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
         return {
-          site: { ...defaultState.site, ...(parsed.site || {}), creci: "CRECI 125725" },
-          imoveis: Array.isArray(parsed.imoveis) && parsed.imoveis.length ? parsed.imoveis : defaultState.imoveis
+          ...structuredClone(defaultState),
+          ...parsed,
+          site: { ...structuredClone(defaultState.site), ...(parsed.site || {}) },
+          pix: { ...structuredClone(defaultState.pix), ...(parsed.pix || {}) }
         };
       } catch {
         return structuredClone(defaultState);
       }
     }
 
-    let state = loadState();
-
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify(state));
+        renderAll();
+      } catch {
+        showToast("Limite de fotos no navegador atingido. Use fotos menores.");
+      }
     }
 
-    function renderAll() {
-      const creci = "CRECI 125725";
-      document.title = `${state.site.nome} — ${creci}`;
-      document.getElementById("topBrand").textContent = state.site.nome;
-      document.getElementById("topCreci").textContent = creci;
-      document.getElementById("sobreTexto").innerHTML = `Atendimento especializado sob o registro <strong>${creci}</strong>.`;
-      document.getElementById("rodapeTexto").textContent = `${state.site.nome} — ${creci}`;
-      document.getElementById("autInstaLink").href = state.site.instagram;
-      document.getElementById("waFloat").href = state.site.whatsapp;
-
-      const busca = document.getElementById("filtroBusca").value.trim().toLowerCase();
-      const tipo = document.getElementById("filtroTipo").value;
-      const lista = document.getElementById("listaImoveis");
-
-      const filtrados = state.imoveis.filter((item) => {
-        const matchTipo = !tipo || item.tipo === tipo;
-        const matchBusca =
-          !busca ||
-          item.titulo.toLowerCase().includes(busca) ||
-          item.descricao.toLowerCase().includes(busca) ||
-          item.tipo.toLowerCase().includes(busca);
-        return matchTipo && matchBusca;
-      });
-
-      lista.innerHTML = filtrados.map((item) => `
-        <article class="card">
-          <img src="${item.imagem || defaultState.imoveis[0].imagem}" alt="${item.titulo}" />
-          <div class="card-body">
-            <small>${item.tipo}</small>
-            <strong>${item.titulo}</strong>
-            <div class="price">${item.preco}</div>
-            <p style="margin:0;color:#675b53;font-size:0.92rem;">${item.descricao}</p>
-            <button class="btn" type="button" data-det="${item.id}" style="margin-top:auto;">Ver detalhes</button>
-          </div>
-        </article>
-      `).join("") || "<p>Nenhum imóvel encontrado com esse filtro.</p>";
-
-      lista.querySelectorAll("[data-det]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = state.imoveis.find((i) => String(i.id) === btn.dataset.det);
-          if (!item) return;
-          document.getElementById("detTitulo").textContent = item.titulo;
-          document.getElementById("detPreco").textContent = item.preco;
-          document.getElementById("detDesc").textContent = item.descricao;
-          const msg = encodeURIComponent(`Olá, tenho interesse no imóvel: ${item.titulo} (${item.preco}) - ${creci}`);
-          document.getElementById("detWhats").href = `${state.site.whatsapp}?text=${msg}`;
-          document.getElementById("dlgDetalhes").showModal();
-        });
-      });
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    document.getElementById("filtroBusca").addEventListener("input", renderAll);
-    document.getElementById("filtroTipo").addEventListener("change", renderAll);
+    function formatarFone(digits) {
+      const d = String(digits || "").replace(/\D/g, "");
+      const local = d.startsWith("55") && d.length > 11 ? d.slice(2) : d;
+      if (local.length === 11) return `(${local.slice(0,2)}) ${local.slice(2,7)}-${local.slice(7)}`;
+      if (local.length === 10) return `(${local.slice(0,2)}) ${local.slice(2,6)}-${local.slice(6)}`;
+      return digits || "(16) 99425-4125";
+    }
 
-    document.getElementById("btnAbrirPainel").addEventListener("click", () => {
-      document.getElementById("dlgPainel").showModal();
+    function urlWhats(texto) {
+      const num = String(state.site.whatsapp || "5516994254125").replace(/\D/g, "");
+      return `https://wa.me/${num}?text=${encodeURIComponent(texto)}`;
+    }
+
+    document.getElementById("btnMenu").addEventListener("click", () => {
+      document.getElementById("navDrawer").classList.toggle("open");
     });
+    function fecharMenu() {
+      document.getElementById("navDrawer").classList.remove("open");
+    }
 
-    document.querySelectorAll("#dlgPainel [data-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#dlgPainel .g-pane").forEach((p) => p.classList.remove("active"));
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
+    function abrirLogin() {
+      fecharMenu();
+      mostrarRecuperarSenha(false);
+      document.getElementById("modalLogin").classList.add("open");
+    }
+    function fecharModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+    function mostrarRecuperarSenha(ativar) {
+      document.getElementById("boxLoginPrincipal").style.display = ativar ? "none" : "block";
+      document.getElementById("boxRecuperarSenha").style.display = ativar ? "block" : "none";
+      document.getElementById("tituloModalLogin").textContent = ativar ? "Recuperar Senha" : "Acesso Restrito — Gestão";
+      document.getElementById("loginErro").style.display = "none";
+      document.getElementById("recErro").style.display = "none";
+      if (ativar) document.getElementById("formRecuperarSenha").reset();
+      else document.getElementById("formLogin").reset();
+    }
 
-    document.getElementById("formNovoImovel").addEventListener("submit", (e) => {
+    document.getElementById("btnAbrirLogin").addEventListener("click", abrirLogin);
+    document.getElementById("btnRodapeGestor").addEventListener("click", abrirLogin);
+
+    document.getElementById("formLogin").addEventListener("submit", (e) => {
       e.preventDefault();
-      const fd = new FormData(e.target);
-      state.imoveis.unshift({
-        id: Date.now(),
-        titulo: String(fd.get("titulo") || "").trim(),
-        tipo: String(fd.get("tipo") || "Casa"),
-        preco: String(fd.get("preco") || "").trim(),
-        descricao: String(fd.get("descricao") || "").trim(),
-        imagem: defaultState.imoveis[0].imagem
-      });
+      const u = document.getElementById("loginUser").value.trim().toLowerCase();
+      const p = document.getElementById("loginPass").value;
+      const found = state.users.find(x => x.user.toLowerCase() === u && x.pass === p);
+      if (!found) {
+        document.getElementById("loginErro").style.display = "block";
+        return;
+      }
+      document.getElementById("loginErro").style.display = "none";
+      state.session = { user: found.user, role: found.role };
+      fecharModal("modalLogin");
+      document.getElementById("formLogin").reset();
       saveState();
-      e.target.reset();
-      renderAll();
+      showToast(`Bem-vinda, ${found.user}!`);
     });
 
     document.getElementById("formRecuperarSenha").addEventListener("submit", (e) => {
       e.preventDefault();
-      const email = document.getElementById("recEmail").value.trim();
-      document.getElementById("recValidacao").textContent =
-        `Solicitação registrada para ${email}. Como este painel é local, configure o backend para envio real de e-mail.`;
+      const errEl = document.getElementById("recErro");
+      const u = document.getElementById("recUser").value.trim().toLowerCase();
+      const rawVal = document.getElementById("recValidacao").value.trim().toLowerCase();
+      const valDigits = rawVal.replace(/\D/g, "");
+      const nova = document.getElementById("recNovaSenha").value;
+      const conf = document.getElementById("recConfirmaSenha").value;
+
+      const userObj = state.users.find(x => x.user.toLowerCase() === u);
+      if (!userObj) {
+        errEl.textContent = "Usuário não encontrado.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      const creciSite = (state.site.creci || "").toLowerCase().replace(/\s+/g, "");
+      const creciNum = (state.site.creci || "").replace(/\D/g, "");
+      const whatsNum = (state.site.whatsapp || "").replace(/\D/g, "");
+      const whatsLocal = whatsNum.startsWith("55") && whatsNum.length > 11 ? whatsNum.slice(2) : whatsNum;
+
+      const ok =
+        (creciSite && rawVal.replace(/\s+/g, "") === creciSite) ||
+        (creciNum && valDigits === creciNum) ||
+        (whatsNum && valDigits === whatsNum) ||
+        (whatsLocal && valDigits === whatsLocal);
+
+      if (!ok) {
+        errEl.textContent = "CRECI ou WhatsApp não confere com o cadastro do site.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      if (nova !== conf) {
+        errEl.textContent = "As senhas não coincidem.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      userObj.pass = nova;
+      errEl.style.display = "none";
+      saveState();
+      mostrarRecuperarSenha(false);
+      showToast("Senha redefinida com sucesso!");
     });
+
+    document.getElementById("btnSairGestao").addEventListener("click", () => {
+      state.session = null;
+      resetFormImovel();
+      saveState();
+      showToast("Sessão encerrada.");
+    });
+
+    document.querySelectorAll(".g-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".g-tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".g-pane").forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.pane).classList.add("active");
+      });
+    });
+
+    document.getElementById("impFotos").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      tempFotosImovel = await Promise.all(files.map(fileToDataUrl));
+      renderPreviewFotos();
+    });
+
+    document.getElementById("upAvatar").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      pendingAvatar = await fileToDataUrl(file);
+      showToast("Foto carregada. Clique em Salvar Alterações.");
+    });
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPreviewFotos() {
+      const wrap = document.getElementById("impPreview");
+      wrap.innerHTML = tempFotosImovel.map(src => `<img src="${src}" class="preview-thumb" alt="" />`).join("");
+    }
+
+    function resetFormImovel() {
+      document.getElementById("formImovel").reset();
+      document.getElementById("editImovelId").value = "";
+      document.getElementById("tituloFormImovel").textContent = "Cadastrar Novo Imóvel";
+      document.getElementById("btnSalvarImovel").textContent = "Publicar no Site";
+      document.getElementById("btnCancelarEdit").style.display = "none";
+      tempFotosImovel = [];
+      renderPreviewFotos();
+    }
+
+    function editarImovel(id) {
+      const item = state.imoveis.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("editImovelId").value = item.id;
+      document.getElementById("impCodigo").value = item.codigo;
+      document.getElementById("impFinalidade").value = item.finalidade;
+      document.getElementById("impCategoria").value = item.categoria;
+      document.getElementById("impBairro").value = item.bairro;
+      document.getElementById("impTitulo").value = item.titulo;
+      document.getElementById("impValor").value = item.valor;
+      document.getElementById("impSpecs").value = item.specs;
+      document.getElementById("impDetalhes").value = item.detalhes || "";
+      tempFotosImovel = [...(item.fotos || [])];
+      renderPreviewFotos();
+      document.getElementById("tituloFormImovel").textContent = `Editando Imóvel ${item.codigo}`;
+      document.getElementById("btnSalvarImovel").textContent = "Salvar Alterações";
+      document.getElementById("btnCancelarEdit").style.display = "inline-block";
+      document.getElementById("gestaoPanel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function excluirImovel(id) {
+      if (!confirm("Remover este imóvel da vitrine?")) return;
+      state.imoveis = state.imoveis.filter(x => x.id !== id);
+      saveState();
+      showToast("Imóvel removido.");
+    }
+
+    document.getElementById("formImovel").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = Number(document.getElementById("editImovelId").value || 0);
+      const dados = {
+        codigo: document.getElementById("impCodigo").value.trim().toUpperCase(),
+        finalidade: document.getElementById("impFinalidade").value,
+        categoria: document.getElementById("impCategoria").value.trim().toUpperCase(),
+        bairro: document.getElementById("impBairro").value.trim().toUpperCase(),
+        titulo: document.getElementById("impTitulo").value.trim(),
+        valor: document.getElementById("impValor").value.trim(),
+        specs: document.getElementById("impSpecs").value.trim(),
+        detalhes: document.getElementById("impDetalhes").value.trim(),
+        fotos: tempFotosImovel.length ? [...tempFotosImovel] : [FALLBACK_FOTO]
+      };
+
+      if (editId) {
+        const idx = state.imoveis.findIndex(x => x.id === editId);
+        if (idx !== -1) state.imoveis[idx] = { ...state.imoveis[idx], ...dados };
+        showToast("Imóvel atualizado!");
+      } else {
+        state.imoveis.unshift({ id: Date.now(), ...dados });
+        showToast("Imóvel publicado!");
+      }
+      resetFormImovel();
+      saveState();
+    });
+
+    document.getElementById("formSite").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.site.nome = document.getElementById("cfgNome").value.trim();
+      state.site.creci = document.getElementById("cfgCreci").value.trim();
+      state.site.whatsapp = document.getElementById("cfgWhats").value.replace(/\D/g, "");
+      state.site.whatsappFormatado = formatarFone(state.site.whatsapp);
+      state.site.instagram = document.getElementById("cfgInsta").value.trim();
+      state.site.heroTitulo = document.getElementById("cfgHeroTitulo").value.trim();
+      state.site.bio = document.getElementById("cfgBio").value.trim();
+      if (pendingAvatar) {
+        state.site.avatar = pendingAvatar;
+        pendingAvatar = null;
+      }
+      saveState();
+      showToast("Configurações salvas!");
+    });
+
+    document.getElementById("formAgenda").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.agendamentos.push({
+        id: Date.now(),
+        cliente: document.getElementById("agNome").value.trim(),
+        data: document.getElementById("agData").value,
+        obs: document.getElementById("agObs").value.trim()
+      });
+      e.target.reset();
+      saveState();
+      showToast("Agendamento salvo.");
+    });
+
+    function excluirAgenda(id) {
+      state.agendamentos = state.agendamentos.filter(x => x.id !== id);
+      saveState();
+    }
+
+    document.getElementById("formModulo").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.modulos.push({
+        id: Date.now(),
+        tipo: document.getElementById("modTipo").value,
+        titulo: document.getElementById("modTitulo").value.trim(),
+        detalhe: document.getElementById("modDetalhe").value.trim()
+      });
+      e.target.reset();
+      saveState();
+      showToast("Registro adicionado.");
+    });
+
+    function excluirModulo(id) {
+      state.modulos = state.modulos.filter(x => x.id !== id);
+      saveState();
+    }
+
+    document.getElementById("formPix").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.pix.key = document.getElementById("pixKey").value.trim();
+      state.pix.owner = document.getElementById("pixOwner").value.trim();
+      saveState();
+      showToast("Pix salvo.");
+    });
+
+    document.getElementById("formNovoUser").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const login = document.getElementById("newUserLogin").value.trim().toLowerCase();
+      const pass = document.getElementById("newUserPass").value;
+      const idx = state.users.findIndex(x => x.user.toLowerCase() === login);
+      if (idx !== -1) state.users[idx].pass = pass;
+      else state.users.push({ user: login, pass, role: "Gestora" });
+      e.target.reset();
+      saveState();
+      showToast("Usuário/senha atualizado.");
+    });
+
+    function aplicarBuscaHero() {
+      filtroFinalidadeAtual = document.getElementById("buscaFinalidade").value;
+      filtroCategoriaAtual = document.getElementById("buscaCategoria").value;
+      filtroBairroAtual = document.getElementById("buscaBairro").value;
+      filtroTextoAtual = document.getElementById("buscaTexto").value.trim().toLowerCase();
+
+      document.querySelectorAll(".filter-pills .pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.fin === filtroFinalidadeAtual);
+      });
+
+      renderImoveis();
+      document.getElementById("imoveis").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setFiltroPill(fin, btn) {
+      filtroFinalidadeAtual = fin;
+      document.querySelectorAll(".filter-pills .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("buscaFinalidade").value = fin;
+      renderImoveis();
+    }
+
+    function limparBusca() {
+      filtroFinalidadeAtual = "TODOS";
+      filtroCategoriaAtual = "";
+      filtroBairroAtual = "";
+      filtroTextoAtual = "";
+      document.getElementById("buscaFinalidade").value = "TODOS";
+      document.getElementById("buscaCategoria").value = "";
+      document.getElementById("buscaBairro").value = "";
+      document.getElementById("buscaTexto").value = "";
+      document.querySelectorAll(".filter-pills .pill-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.fin === "TODOS");
+      });
+      renderImoveis();
+    }
+
+    function abrirDetalhes(id) {
+      const item = state.imoveis.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("detCodigo").textContent = `CÓD. ${item.codigo}`;
+      document.getElementById("detFoto").src = item.fotos?.[0] || FALLBACK_FOTO;
+      document.getElementById("detTitulo").textContent = item.titulo;
+      document.getElementById("detPreco").textContent = item.valor;
+      document.getElementById("detSpecs").textContent = `${item.categoria} • ${item.bairro} • ${item.specs}`;
+      document.getElementById("detDesc").textContent = item.detalhes || item.specs;
+      document.getElementById("detWhatsBtn").onclick = () => {
+        window.open(urlWhats(`Olá Marilei! Tenho interesse no imóvel ${item.titulo} (Cód. ${item.codigo}).`), "_blank");
+      };
+      document.getElementById("modalDetalhes").classList.add("open");
+    }
+
+    function interesseWhats(id) {
+      const item = state.imoveis.find(x => x.id === id);
+      if (!item) return;
+      window.open(urlWhats(`Olá Marilei! Vi o imóvel ${item.titulo} (Cód. ${item.codigo}) no site e gostaria de mais informações.`), "_blank");
+    }
+
+    function abrirWhatsSindicatura() {
+      window.open(urlWhats("Olá Marilei! Gostaria de solicitar uma proposta de Sindicatura Profissional para meu condomínio em Araraquara."), "_blank");
+    }
+
+    function enviarProprietarioWhats(e) {
+      e.preventDefault();
+      const nome = document.getElementById("propNome").value.trim();
+      const obj = document.getElementById("propObjetivo").value;
+      const info = document.getElementById("propInfo").value.trim();
+      window.open(urlWhats(`Olá Marilei! Sou ${nome}. Objetivo: ${obj}. Imóvel: ${info}.`), "_blank");
+    }
+
+    function renderImoveis() {
+      const isLogado = Boolean(state.session);
+      const filtrados = state.imoveis.filter(item => {
+        if (filtroFinalidadeAtual !== "TODOS" && item.finalidade !== filtroFinalidadeAtual) return false;
+        if (filtroCategoriaAtual && item.categoria !== filtroCategoriaAtual) return false;
+        if (filtroBairroAtual && item.bairro !== filtroBairroAtual) return false;
+        if (filtroTextoAtual) {
+          const alvo = `${item.codigo} ${item.titulo} ${item.bairro} ${item.categoria} ${item.specs}`.toLowerCase();
+          if (!alvo.includes(filtroTextoAtual)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("gridImoveis");
+      if (!filtrados.length) {
+        grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1;">Nenhum imóvel encontrado com os filtros atuais.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtrados.map(item => `
+        <article class="imovel-card">
+          <div class="imovel-img-wrap">
+            <img src="${item.fotos?.[0] || FALLBACK_FOTO}" alt="${item.titulo}" />
+            <span class="badge-tipo">${item.finalidade}</span>
+            <span class="badge-cod">${item.codigo}</span>
+            <span class="badge-preco">${item.valor}</span>
+          </div>
+          <div class="imovel-body">
+            <div>
+              <div class="imovel-meta-top">${item.categoria} • ${item.bairro}</div>
+              <h3 class="imovel-titulo">${item.titulo}</h3>
+              <div class="imovel-specs">${item.specs}</div>
+            </div>
+            <div class="imovel-btns">
+              <button type="button" class="btn-detalhes" onclick="abrirDetalhes(${item.id})">Ver Detalhes</button>
+              <button type="button" class="btn-interesse" onclick="interesseWhats(${item.id})">Tenho Interesse</button>
+            </div>
+            ${isLogado ? `
+              <div class="gestor-card-bar">
+                <button type="button" class="btn-mini-edit" onclick="editarImovel(${item.id})">Editar</button>
+                <button type="button" class="btn-mini-del" onclick="excluirImovel(${item.id})">Excluir</button>
+              </div>
+            ` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderAll() {
+      const s = state.site;
+      const fone = formatarFone(s.whatsapp);
+      const instaLimpo = (s.instagram || "@marilei_corretorasindica").replace(/^@/, "");
+      const linkPadrao = urlWhats("Olá Marilei! Vim pelo seu site e gostaria de atendimento.");
+
+      document.getElementById("hdrNome").textContent = s.nome;
+      document.getElementById("hdrCreci").textContent = `CORRETORA DE IMÓVEIS • ${s.creci}`;
+      document.getElementById("heroTitulo").textContent = s.heroTitulo;
+      document.getElementById("autNome").textContent = s.nome.split(" ").slice(0, 2).join(" ") || "Marilei Souza";
+      document.getElementById("autCreci").textContent = `CORRETORA DE IMÓVEIS • ${s.creci}`;
+      document.getElementById("autBio").textContent = s.bio;
+      document.getElementById("imgAvatarMarilei").src = s.avatar || FALLBACK_FOTO;
+
+      document.getElementById("autWhatsLink").textContent = fone;
+      document.getElementById("autWhatsLink").href = linkPadrao;
+      document.getElementById("autWhatsBtn").href = linkPadrao;
+      document.getElementById("whatsFloat").href = linkPadrao;
+
+      document.getElementById("autInstaLink").textContent = `@${instaLimpo} →`;
+      document.getElementById("autInstaLink").href = `https://instagram.com/${instaLimpo}`;
+
+      document.getElementById("ftrNome").textContent = s.nome;
+      document.getElementById("ftrSub").textContent = `CORRETORA DE IMÓVEIS & SINDICATURA • ${s.creci}`;
+      document.getElementById("ftrInfo").textContent = `Araraquara - SP e Região • WhatsApp: ${fone} • Instagram: @${instaLimpo}`;
+
+      const panel = document.getElementById("gestaoPanel");
+      const isLogado = Boolean(state.session);
+      panel.classList.toggle("active", isLogado);
+
+      if (isLogado) {
+        document.getElementById("lblUserLogado").textContent = `${state.session.user} (${state.session.role})`;
+        document.getElementById("cfgNome").value = s.nome;
+        document.getElementById("cfgCreci").value = s.creci;
+        document.getElementById("cfgWhats").value = s.whatsapp;
+        document.getElementById("cfgInsta").value = s.instagram;
+        document.getElementById("cfgHeroTitulo").value = s.heroTitulo;
+        document.getElementById("cfgBio").value = s.bio;
+        document.getElementById("pixKey").value = state.pix.key || "";
+        document.getElementById("pixOwner").value = state.pix.owner || "";
+
+        document.getElementById("tbAgenda").innerHTML = state.agendamentos.map(a => `
+          <tr>
+            <td>${a.cliente}</td>
+            <td>${a.data.replace("T", " ")}</td>
+            <td>${a.obs}</td>
+            <td><button type="button" class="btn-mini-del" onclick="excluirAgenda(${a.id})">Excluir</button></td>
+          </tr>
+        `).join("") || `<tr><td colspan="4" style="color:var(--muted);">Nenhum agendamento.</td></tr>`;
+
+        document.getElementById("tbModulos").innerHTML = state.modulos.map(m => `
+          <tr>
+            <td>${m.tipo}</td>
+            <td>${m.titulo}</td>
+            <td>${m.detalhe || "-"}</td>
+            <td><button type="button" class="btn-mini-del" onclick="excluirModulo(${m.id})">Excluir</button></td>
+          </tr>
+        `).join("") || `<tr><td colspan="4" style="color:var(--muted);">Nenhum registro.</td></tr>`;
+
+        document.getElementById("listaUsuariosWrap").innerHTML =
+          `<small style="color:var(--muted);">Usuários ativos: ${state.users.map(u => u.user).join(", ")}</small>`;
+      }
+
+      renderImoveis();
+    }
 
     renderAll();
   </script>
